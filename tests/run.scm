@@ -1,6 +1,9 @@
+;; srfi-4 must be imported before loading src/*.scm: it enables the
+;; #u8(...) read syntax they use (csi -s does not load ~/.csirc).
 (import scheme
         (chicken load)
-        test)
+        test
+        srfi-4)
 
 (load-relative "../src/common.scm")
 (import (chip8 common))
