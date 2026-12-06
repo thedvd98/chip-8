@@ -9,7 +9,7 @@ ENV   := . scripts/env.sh &&
 
 help:
 	@echo "make shell       enter the Guix development environment"
-	@echo "make eggs        install the CHICKEN eggs into .chicken/eggs"
+	@echo "make eggs        install the CHICKEN eggs into .chicken/"
 	@echo "make test        run the test suite"
 	@echo "make run ROM=f   start the emulator with ROM f (default $(ROM))"
 	@echo "make repl        start csi with the project eggs available"

@@ -4,9 +4,15 @@ A CHIP-8 emulator written in CHICKEN Scheme 5 with SDL2.
 
 ## Development on Guix
 
-`manifest.scm` provides CHICKEN 5, the C toolchain and SDL2. The eggs are not
-packaged in Guix, so they are installed into the project-local directory
-`.chicken/eggs` (ignored by git).
+`manifest.scm` provides CHICKEN 5, the C toolchain and SDL2. Guix now ships
+CHICKEN 6, so the manifest defines CHICKEN 5.4.0 itself: the first
+`guix shell` builds it from source (a few minutes), then it stays in the store.
+A CHICKEN 6 installed in your profile is not a problem: inside the shell the
+CHICKEN 5 one comes first, and `scripts/env.sh` drops CHICKEN 6 egg
+directories from the search path.
+
+The eggs are not packaged in Guix, so they are installed into the
+project-local directory `.chicken/eggs-11` (ignored by git).
 
 ```
 guix shell -m manifest.scm
